@@ -1,0 +1,31 @@
+{
+  "errors.noLesson": "No lesson {id}.",
+  "errors.badKind": "Unknown kind \"{kind}\". Use: {kinds}.",
+  "errors.noDescription": "A lesson must have a description.",
+  "errors.badKindForClassify": "Kind \"{kind}\" is not valid for classifying.",
+  "errors.noApprover": "The approver must be given.",
+  "errors.notInQueue": "{id} is \"{status}\", not in the approval queue.",
+  "errors.badStatus": "Unknown status \"{status}\". Use: {statuses}.",
+  "errors.notApproved": "{id} has not been approved by the PO (it is \"{status}\"); no rule is added on its own (P6).",
+  "errors.noPlace": "The place where it is filed must be given (file, check…).",
+
+  "chenhLech.description": "The PO edited {file}: added {added} line(s), removed {removed} line(s) compared with the agent's proposal",
+  "brain.header": "# Harness lessons (summary, generated from .harness/so-hoc.jsonl; do not edit by hand)",
+
+  "print.lesson": "{id} [{status}] ({kind}, seen {times} time(s), {scope}) {description}\n    proposed: {proposal}{filed}",
+  "print.filed": " · filed in: {place}",
+
+  "cli.empty": "The learning log is empty.",
+  "cli.noneWaiting": "No lesson is waiting.",
+  "cli.noDiff": "The PO changed nothing compared with the agent's proposal: no lesson.",
+  "cli.brainWritten": "Wrote {file}",
+  "cli.noBrain": "The project has no .brain/: skipped.",
+  "cli.commands": "Commands: xem | hang-cho | them | gap-lai | phan-loai | duyet | trang-thai | chenh-lech | dong-bo-brain",
+  "cli.error": "ERROR: {message}",
+  "batch.due.du-so": "Batch due: {count} lessons wait for the PO's approval. Show them together and record the answers in one go: node core/hoc/so-hoc.mjs duyet --id {ids} --nguoi PO (lessons the PO refuses: a second call with --tu-choi).",
+  "batch.due.du-ngay": "Batch due: the oldest of the {count} lessons waiting has waited {days} days. Show them together and record the answers in one go: node core/hoc/so-hoc.mjs duyet --id {ids} --nguoi PO (lessons the PO refuses: a second call with --tu-choi).",
+  "batch.notDue": "{count} lesson(s) wait for the PO's approval; tu_chu.bai_hoc is theo-lo, so they are shown together once {need} wait or on {date}, whichever comes first. --tat-ca shows them now.",
+  "deXuat.project": "{name}: {waiting} of {total} proposal(s) still wait for Halter ({file})",
+  "deXuat.noFile": "{name}: no {file} yet (the project was set up before 07/12/2026: the upgrade command creates it).",
+  "deXuat.usage": "Usage: node core/hoc/de-xuat-halter.mjs --goc <project> [--goc <project> …] [--tat-ca]"
+}

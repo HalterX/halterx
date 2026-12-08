@@ -1,0 +1,32 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-2@example.com",
+    "committer_email": "dev-2@example.com",
+    "committer_date": "2026-12-08T10:00:00.000Z",
+    "message": "Code\n\nAgent: human\n",
+    "files": [
+      "src/a.js"
+    ]
+  },
+  {
+    "sha": "bbbbbbbb2",
+    "author_email": "dev-2-agent@example.com",
+    "committer_email": "dev-2-agent@example.com",
+    "committer_date": "2026-12-08T10:05:00.000Z",
+    "message": "Code\n\nAgent: dev\nOn-behalf-of: dev-2\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "src/a.js"
+    ]
+  },
+  {
+    "sha": "cccccccc3",
+    "author_email": "harness-ci@example.com",
+    "committer_email": "harness-ci@example.com",
+    "committer_date": "2026-12-08T10:10:00.000Z",
+    "message": "Review results\n\nAgent: reviewer\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "src/a.js"
+    ]
+  }
+]

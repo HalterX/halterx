@@ -1,0 +1,1 @@
+Re-running regression overwrites an evidence screenshot of the accepted VIEC-001 (the real fault in VIEC-002 slice 2b, L-0014). K12 must report red.

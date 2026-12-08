@@ -1,0 +1,1 @@
+The PO accepted wave 1 of VIEC-007 (not the whole work item yet); its manifest snapshot dot-1/manifest.json names bang-chung/ac01.png. Building wave 2, QA captures that screenshot again and overwrites it. K12 must report red: the PO accepted wave 1 on that image.

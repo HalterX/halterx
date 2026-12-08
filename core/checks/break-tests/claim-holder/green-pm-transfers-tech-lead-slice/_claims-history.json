@@ -1,0 +1,54 @@
+{
+  "base": [
+    {
+      "id": "01M9AE35M44JRKNNWEV22KSASG",
+      "item": "ABC-201/s1",
+      "op": "claim",
+      "holder": "dev-2",
+      "by": "dev-2",
+      "at": "2026-12-08T09:00:00.000Z",
+      "reason": null
+    },
+    {
+      "id": "01M9AE35M58MR4ZM2DABM5G53F",
+      "item": "ABC-201/ba",
+      "op": "claim",
+      "holder": "ba-1",
+      "by": "ba-1",
+      "at": "2026-12-08T09:00:00.000Z",
+      "reason": null
+    }
+  ],
+  "commits": [
+    {
+      "sha": "dev-00002",
+      "committer_email": "dev-1@example.com",
+      "add": [
+        {
+          "id": "01M9AHH18WZDK0780W7VBRBS36",
+          "item": "ABC-204/s1",
+          "op": "claim",
+          "holder": "dev-1",
+          "by": "dev-1",
+          "at": "2026-12-08T10:00:00.000Z",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "sha": "pm-100003",
+      "committer_email": "pm-1@example.com",
+      "add": [
+        {
+          "id": "01M9B2PBCXPKAP1XT6C52YAS0P",
+          "item": "ABC-204/s1",
+          "op": "transfer",
+          "holder": "dev-2",
+          "by": "pm-1",
+          "at": "2026-12-08T15:00:00.000Z",
+          "reason": "the Tech Lead is busy with an incident"
+        }
+      ]
+    }
+  ]
+}

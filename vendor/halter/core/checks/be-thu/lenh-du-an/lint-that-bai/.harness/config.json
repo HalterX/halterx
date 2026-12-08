@@ -1,0 +1,5 @@
+{
+  "lenh": {
+    "lint": "node -e \"process.exit(3)\""
+  }
+}

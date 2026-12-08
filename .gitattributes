@@ -1,0 +1,16 @@
+# Code of the harness runs on Windows (team machines) and Linux (CI): keep LF in the repo and on disk.
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+.githooks/* text eol=lf
+Dockerfile text eol=lf
+# Pinned Halter core: bytes exactly as in the Halter commit, never converted, so T7 hashes match on every OS.
+vendor/halter/** -text
+# Break-test fixtures: bytes as written (some cases are about line endings or hashes).
+core/checks/break-tests/** -text
+*.png binary
+*.jpg binary
+*.mp3 binary

@@ -1,0 +1,40 @@
+{
+  "base": [
+    {
+      "id": "01M9AE35M44JRKNNWEV22KSASG",
+      "item": "ABC-201/s1",
+      "op": "claim",
+      "holder": "dev-2",
+      "by": "dev-2",
+      "at": "2026-12-08T09:00:00.000Z",
+      "reason": null
+    },
+    {
+      "id": "01M9AE35M58MR4ZM2DABM5G53F",
+      "item": "ABC-201/ba",
+      "op": "claim",
+      "holder": "ba-1",
+      "by": "ba-1",
+      "at": "2026-12-08T09:00:00.000Z",
+      "reason": null
+    }
+  ],
+  "commits": [
+    {
+      "sha": "dev-00001",
+      "committer_email": "dev-1@example.com",
+      "add": [
+        {
+          "id": "01M9AHH18EGVV9G0QN6FEEY05H",
+          "item": "ABC-201/s1",
+          "op": "correct",
+          "holder": null,
+          "by": "dev-1",
+          "at": "2026-12-08T10:00:00.000Z",
+          "reason": "mistake",
+          "target": "01M9AE35M44JRKNNWEV22KSASG"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Each line must NOT be blocked by core/hooks/guard.mjs (core/hooks/guard.test.mjs). Halter's own list
+# (vendor/halter/core/hooks/be-thu/tot.txt) is run through guard.mjs as well. Same format as bad.txt.
+AGENT Explore
+AGENT general-purpose
+AGENT dev
+AGENT harness:helper
+git commit -m "Code for slice s1⏎⏎Agent: dev⏎On-behalf-of: dev-2⏎Model: anthropic/claude-sonnet-5-5"
+git commit -m "Docs: commits of people carry Agent: humane wording"
+git commit -m "Code for slice s2" && git log -n 3
+git add src/app.js && git commit -m "Fix slice s2" && git log -n 3 --oneline
+node .harness/run.mjs run dev ABC-101/s1
+node .harness/run.mjs run dev ABC-101/s1 --prompt "Build the login form"
+git log --grep "Agent: human"
+grep -rn "Agent: human" docs
+node .harness/run.mjs gate --fast
+node .harness/run.mjs claim ABC-101/s1
+git push origin slice/ABC-101-s1
+git fetch origin harness/claims
+FILE src/app.js
+FILE tests/acceptance/ABC-101/ac01.test.js
+FILE docs/prd/ABC-101/prd.md

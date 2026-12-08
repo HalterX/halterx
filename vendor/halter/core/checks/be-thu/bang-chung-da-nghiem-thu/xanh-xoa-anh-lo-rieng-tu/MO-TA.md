@@ -1,0 +1,1 @@
+A screenshot that exposes private data is removed from accepted evidence (like the VIEC-001 screenshot cleanup). Deleting must always be possible. K12 must not report red.

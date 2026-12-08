@@ -1,0 +1,1 @@
+A new file is added to the evidence directory of an accepted work item. K12 must report red.

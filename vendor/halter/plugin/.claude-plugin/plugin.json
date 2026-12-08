@@ -1,0 +1,5 @@
+{
+  "name": "harness",
+  "version": "0.4.16",
+  "description": "Halter harness (formerly codeX): 7 agents (PM, BA, Architect, Dev, QA, Reviewer, Retro) for software development with AI agents, working with the Halter repo's gate, safety guardrails, acceptance reports and learning loop. Install: node <Halter>/core/khoi-tao/cai-plugin.mjs"
+}

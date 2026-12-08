@@ -1,0 +1,5 @@
+#!/bin/sh
+# HalterX gate before every commit of this repo. Red means no commit.
+# Enable once per clone: git config core.hooksPath .githooks
+node core/gate.mjs --fast || exit 1
+node core/gate.mjs --break-tests || exit 1

@@ -1,0 +1,34 @@
+# Pipeline of this project. The HalterX jobs (halterx:gate on merge requests, halterx:main on pushes to the default branch,
+# halterx:claims in a pipeline schedule on the default branch: add one in Build > Pipeline schedules, e.g. hourly) come
+# from the HalterX repo at the version this project pins in .harness/config.json: the include ref and HALTERX_IMAGE below
+# must name that version (/harness:upgrade moves them). MR and main pipelines check the claims ledger too.
+# Add the project's own jobs (build, lint, tests: the HalterX jobs do not run the project's commands) below the include,
+# in the "test" stage or others, and keep them off the scheduled ledger check if you like:
+#
+#   test:
+#     image: node:22
+#     rules:
+#       - if: $CI_PIPELINE_SOURCE == "schedule"
+#         when: never
+#       - when: on_success
+#     script:
+#       - npm ci
+#       - npm test
+
+# halterx:begin (HalterX block: /harness:upgrade rewrites the version here)
+variables:
+  HALTERX_IMAGE: "$CI_REGISTRY/{{HALTERX_PROJECT}}:v{{VERSION}}"
+
+include:
+  - project: "{{HALTERX_PROJECT}}"
+    ref: "v{{VERSION}}"
+    file: "/ci/project.gitlab-ci.yml"
+# halterx:end
+
+# Merge request pipelines for branches with an open MR, branch pipelines otherwise (pushes, schedules)
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH

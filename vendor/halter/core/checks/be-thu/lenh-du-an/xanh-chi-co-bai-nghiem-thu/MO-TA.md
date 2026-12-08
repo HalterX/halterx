@@ -1,0 +1,1 @@
+Green case for K5: a new project has only QA's acceptance tests (not part of lenh.test), an empty unit test directory and the default test script of npm init. With no real unit tests yet, no test command is required; the check must not report red.

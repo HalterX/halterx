@@ -1,0 +1,18 @@
+{
+  "title": "HalterX platform check (read only): {platform} {repo}, default branch {branch}",
+  "lineOk": "✓ {id}: {text}",
+  "lineMissing": "✗ {id}: {text}",
+  "lineFix": "    Fix: {fix}",
+  "lineUnreadable": "? {id}: cannot read ({detail}). {hint}",
+  "summary": "{ok} in place, {missing} missing, {unreadable} not readable.",
+  "error": "platform-check: {message}",
+  "noPlatform": "cannot tell the platform: .harness/config.json has no \"platform\" and the origin remote does not tell. Pass --platform gitlab or --platform github.",
+  "badPlatform": "--platform \"{value}\" is not known: use one of {names}.",
+  "noRepo": "no origin remote to read the repository from. Pass --repo <group/project or owner/repo> (and --host if it is not the public host).",
+  "noCli": "{bin} not found: install the {platform} CLI and log in, or pass --cli <path to it>.",
+  "cannotReadRepo": "cannot read {repo} on {host} (HTTP {status}: {detail}). Check that you are logged in to the {platform} CLI on that host and can see the repository.",
+  "owner.noGroup": "{owner} is not a group",
+  "owner.noTeam": "{owner} is not a team",
+  "owner.noUser": "{owner} is not a user with access",
+  "owner.noWrite": "{owner} cannot write to the repository"
+}

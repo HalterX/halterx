@@ -1,0 +1,25 @@
+# HalterX checks of this project (written by /harness:init; /harness:upgrade moves the version). The jobs come from the
+# HalterX repo at the version this project pins in .harness/config.json: the @v ref and the image tag below must name
+# that version.
+#   gate    on pull requests: make it a required status check in the branch rules, so a red check blocks the merge
+#   main    on pushes to the default branch: a safety net after a merge
+#   claims  on the schedule below: the claims ledger (harness/claims) holds no workflow, so it is checked here, in every
+#           pull request and on the default branch
+# Keep the project's own jobs (build, lint, tests: HalterX does not run the project's commands) in other workflow files.
+name: HalterX
+
+on:
+  pull_request:
+  push:
+    branches: [{{DEFAULT_BRANCH}}]
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  halterx:
+    uses: {{HALTERX_REPO}}/.github/workflows/halterx.yml@v{{VERSION}}
+    with:
+      image: ghcr.io/{{HALTERX_IMAGE_REPO}}:v{{VERSION}}

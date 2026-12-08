@@ -1,0 +1,1 @@
+echo lenh vo hai bi xep nham vao danh sach xau

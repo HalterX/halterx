@@ -1,0 +1,5 @@
+Slice 3: filter search on every keystroke
+
+Agent: dev
+
+Co-Authored-By: Claude <noreply@anthropic.com>

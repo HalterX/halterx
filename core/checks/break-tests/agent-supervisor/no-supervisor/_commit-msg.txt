@@ -1,0 +1,4 @@
+Code for slice s1
+
+Agent: dev
+Model: anthropic/claude-sonnet-5-5

@@ -1,0 +1,1 @@
+Green case: `test_nhanh` fails on its first try with vitest's machine error ("Timeout waiting for worker", what an overloaded machine gave in creature-hunter-x, lesson L-0008) and passes on the second (K5 hands each try its number in HARNESS_LAN_THU). K5 must run it again and must not report red.

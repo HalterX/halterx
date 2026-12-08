@@ -1,0 +1,1 @@
+Green case for K13: the human-written part is 70 lines (under the ceiling of 80), and the generated block lists 40 closed work items, one line each. Lines in the block do not count toward the ceiling of the human-written part. The check must not report red.

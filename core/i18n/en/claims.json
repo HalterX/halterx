@@ -1,0 +1,17 @@
+{
+  "usage": "Usage: node core/claims/cli.mjs claim <item> | release <item> [--reason <reason>] | status [<item>]  [--root <repo>] [--remote <name>]. Item ids look like ABC-101/s1, ABC-101/ba, ABC-101/qa, ABC-101/arch, ABC-101/spike.",
+  "badItem": "\"{item}\" is not a work item id. An item id is <story>/<part>, where part is ba, qa, arch, spike or s1, s2… (for example ABC-101/s1).",
+  "noTeam": "Could not read the committed .harness/team.json ({code}), so it is not known who you are. Pull the latest main branch, or ask the SM to add you to team.json.",
+  "notAPerson": "Git email {email} is not the email of a person in .harness/team.json. Set git user.email to the email you declared (\"/harness:setup\" checks this). Agents do not claim work: the supervising person claims the item, then runs the agent.",
+  "claimed": "Claimed {item} for {person}. Item branch: {branch}.",
+  "released": "Released {item}.",
+  "refuse.held": "{item} is held by {holder} since {since}. Ask the holder for a transfer (the transfer command comes in stage 2), or claim another item.",
+  "refuse.done": "{item} is done (its branch is merged) and cannot be claimed again.",
+  "refuse.alreadyYours": "You already hold {item} since {since}.",
+  "refuse.notYours": "You do not hold {item} (holder: {holder}), so you cannot release it. The SM releases it, with a reason, when it is stuck for too long.",
+  "status.held": "{item}  {holder}  since {since}",
+  "status.free": "{item}  (free)",
+  "status.done": "{item}  {holder}  (done)",
+  "status.none": "Nobody holds any item.",
+  "error": "Error while working with the claims ledger (needs network access to the remote): {message}"
+}

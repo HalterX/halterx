@@ -1,0 +1,114 @@
+# Progress and handoff between sessions
+
+<!-- tien-do:may-sinh:bat-dau (sinh bằng core/dieu-phoi/tien-do.mjs; đừng sửa tay trong khối này) -->
+## Generated status: du-an
+
+- ✓ VIEC-001 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-001/phieu.html`
+- ✓ VIEC-002 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-002/phieu.html`
+- ✓ VIEC-003 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-003/phieu.html`
+- ✓ VIEC-004 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-004/phieu.html`
+- ✓ VIEC-005 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-005/phieu.html`
+- ✓ VIEC-006 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-006/phieu.html`
+- ✓ VIEC-007 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-007/phieu.html`
+- ✓ VIEC-008 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-008/phieu.html`
+- ✓ VIEC-009 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-009/phieu.html`
+- ✓ VIEC-010 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-010/phieu.html`
+- ✓ VIEC-011 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-011/phieu.html`
+- ✓ VIEC-012 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-012/phieu.html`
+- ✓ VIEC-013 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-013/phieu.html`
+- ✓ VIEC-014 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-014/phieu.html`
+- ✓ VIEC-015 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-015/phieu.html`
+- ✓ VIEC-016 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-016/phieu.html`
+- ✓ VIEC-017 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-017/phieu.html`
+- ✓ VIEC-018 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-018/phieu.html`
+- ✓ VIEC-019 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-019/phieu.html`
+- ✓ VIEC-020 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-020/phieu.html`
+- ✓ VIEC-021 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-021/phieu.html`
+- ✓ VIEC-022 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-022/phieu.html`
+- ✓ VIEC-023 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-023/phieu.html`
+- ✓ VIEC-024 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-024/phieu.html`
+- ✓ VIEC-025 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-025/phieu.html`
+- ✓ VIEC-026 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-026/phieu.html`
+- ✓ VIEC-027 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-027/phieu.html`
+- ✓ VIEC-028 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-028/phieu.html`
+- ✓ VIEC-029 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-029/phieu.html`
+- ✓ VIEC-030 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-030/phieu.html`
+- ✓ VIEC-031 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-031/phieu.html`
+- ✓ VIEC-032 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-032/phieu.html`
+- ✓ VIEC-033 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-033/phieu.html`
+- ✓ VIEC-034 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-034/phieu.html`
+- ✓ VIEC-035 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-035/phieu.html`
+- ✓ VIEC-036 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-036/phieu.html`
+- ✓ VIEC-037 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-037/phieu.html`
+- ✓ VIEC-038 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-038/phieu.html`
+- ✓ VIEC-039 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-039/phieu.html`
+- ✓ VIEC-040 · closed work item · 1.00 USD over 3 agent call(s) · report `.harness/viec/VIEC-040/phieu.html`
+<!-- tien-do:may-sinh:ket-thuc -->
+
+## Where we are
+- Item 1: done, short note.
+- Item 2: done, short note.
+- Item 3: done, short note.
+- Item 4: done, short note.
+- Item 5: done, short note.
+- Item 6: done, short note.
+- Item 7: done, short note.
+- Item 8: done, short note.
+- Item 9: done, short note.
+- Item 10: done, short note.
+- Item 11: done, short note.
+- Item 12: done, short note.
+- Item 13: done, short note.
+- Item 14: done, short note.
+- Item 15: done, short note.
+- Item 16: done, short note.
+- Item 17: done, short note.
+- Item 18: done, short note.
+- Item 19: done, short note.
+- Item 20: done, short note.
+- Item 21: done, short note.
+- Item 22: done, short note.
+- Item 23: done, short note.
+- Item 24: done, short note.
+- Item 25: done, short note.
+- Item 26: done, short note.
+- Item 27: done, short note.
+- Item 28: done, short note.
+- Item 29: done, short note.
+- Item 30: done, short note.
+- Item 31: done, short note.
+- Item 32: done, short note.
+- Item 33: done, short note.
+- Item 34: done, short note.
+- Item 35: done, short note.
+- Item 36: done, short note.
+- Item 37: done, short note.
+- Item 38: done, short note.
+- Item 39: done, short note.
+- Item 40: done, short note.
+- Item 41: done, short note.
+- Item 42: done, short note.
+- Item 43: done, short note.
+- Item 44: done, short note.
+- Item 45: done, short note.
+- Item 46: done, short note.
+- Item 47: done, short note.
+- Item 48: done, short note.
+- Item 49: done, short note.
+- Item 50: done, short note.
+- Item 51: done, short note.
+- Item 52: done, short note.
+- Item 53: done, short note.
+- Item 54: done, short note.
+- Item 55: done, short note.
+- Item 56: done, short note.
+- Item 57: done, short note.
+- Item 58: done, short note.
+- Item 59: done, short note.
+- Item 60: done, short note.
+- Item 61: done, short note.
+- Item 62: done, short note.
+- Item 63: done, short note.
+- Item 64: done, short note.
+- Item 65: done, short note.
+- Item 66: done, short note.

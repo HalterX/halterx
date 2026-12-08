@@ -1,0 +1,1 @@
+The results of re-running VIEC-001's tests are kept in the directory of the current work item, as L-0014 prescribes. K12 must not report red.

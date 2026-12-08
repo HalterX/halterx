@@ -1,0 +1,108 @@
+{
+  "members": [
+    {
+      "id": "po-1",
+      "roles": [
+        "po"
+      ],
+      "git_email": [
+        "po-1@example.com"
+      ],
+      "agent_git_email": [
+        "po-1-agent@example.com"
+      ]
+    },
+    {
+      "id": "pm-1",
+      "roles": [
+        "pm"
+      ],
+      "git_email": [
+        "pm-1@example.com"
+      ],
+      "agent_git_email": [
+        "pm-1-agent@example.com"
+      ]
+    },
+    {
+      "id": "ba-1",
+      "roles": [
+        "ba"
+      ],
+      "git_email": [
+        "ba-1@example.com"
+      ],
+      "agent_git_email": [
+        "ba-1-agent@example.com"
+      ]
+    },
+    {
+      "id": "dev-1",
+      "roles": [
+        "dev",
+        "tech-lead"
+      ],
+      "git_email": [
+        "dev-1@example.com"
+      ],
+      "agent_git_email": [
+        "dev-1-agent@example.com"
+      ]
+    },
+    {
+      "id": "dev-2",
+      "roles": [
+        "dev"
+      ],
+      "git_email": [
+        "dev-2@example.com"
+      ],
+      "agent_git_email": [
+        "dev-2-agent@example.com"
+      ]
+    },
+    {
+      "id": "dev-3",
+      "roles": [
+        "dev"
+      ],
+      "git_email": [
+        "dev-3@example.com"
+      ],
+      "agent_git_email": [
+        "dev-3-agent@example.com"
+      ]
+    },
+    {
+      "id": "qa-1",
+      "roles": [
+        "qa"
+      ],
+      "git_email": [
+        "qa-1@example.com"
+      ],
+      "agent_git_email": [
+        "qa-1-agent@example.com"
+      ]
+    },
+    {
+      "id": "sm-1",
+      "roles": [
+        "sm"
+      ],
+      "git_email": [
+        "sm-1@example.com"
+      ],
+      "agent_git_email": [
+        "sm-1-agent@example.com"
+      ]
+    }
+  ],
+  "service_accounts": {
+    "harness-ci": {
+      "git_email": [
+        "harness-ci@example.com"
+      ]
+    }
+  }
+}

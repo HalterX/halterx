@@ -1,0 +1,7 @@
+# Added by HalterX (/harness:init). Append-only logs (events, claims, lessons) are merged by keeping every line of every
+# side: many machines append on many branches without a conflict (spec 6.3, A1-1). T6 (unique-ids) checks the result.
+*.jsonl merge=union
+*.jsonl text eol=lf
+# Git hooks run with sh, which fails on CRLF line ends; harness files keep LF on every machine (Windows included)
+.githooks/** text eol=lf
+.harness/** text eol=lf

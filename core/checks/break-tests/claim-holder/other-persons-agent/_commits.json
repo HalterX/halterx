@@ -1,0 +1,12 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-3-agent@example.com",
+    "committer_email": "dev-3-agent@example.com",
+    "committer_date": "2026-12-08T10:00:00.000Z",
+    "message": "Code\n\nAgent: dev\nOn-behalf-of: dev-3\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "src/a.js"
+    ]
+  }
+]

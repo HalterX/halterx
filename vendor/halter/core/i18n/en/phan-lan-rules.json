@@ -1,0 +1,107 @@
+{
+  "_mo_ta": "English lane-classifier rules for core/dieu-phoi/phan-lan.mjs (decision D16). Requests are lowercased (NFC) before matching. nhan: line labels (regex sources, case-insensitive); phu_dinh: negated bug phrases removed before looking for bug signs; dau_hieu and tai_nguyen: regex sources, each wrapped in letter/number word boundaries (\\p{L}, \\p{N}) by the code. A language pack replaces this whole file with <pack>/<lang>/phan-lan-rules.json.",
+  "nhan": {
+    "muon": "Want",
+    "lan": "Lane",
+    "bo_qua": "Out of scope|Attachments?|Sources?"
+  },
+  "phu_dinh": "(?<![\\p{L}\\p{N}])(?:without|not|never|no longer|doesn['’]t|does not|don['’]t|do not|won['’]t|will not|isn['’]t|is not)(?: (?:get|gets|getting|be|being|ever))? (?:crash|freez|frozen|hang|hung|break|broken|stuck|lag|glitch|fail|error|bug)\\p{L}*",
+  "dau_hieu": {
+    "mvp": [
+      "mvp",
+      "new(?: [\\p{L}]+){0,2} (?:app|application|product|software)",
+      "(?:app|application|product|software) from scratch"
+    ],
+    "loi": [
+      "bugs?",
+      "errors?",
+      "broken",
+      "breaks?",
+      "crash(?:es|ed|ing)?",
+      "freez(?:e|es|ing)|frozen",
+      "hang(?:s|ing)?|hung",
+      "slow(?:er|ly|ness)?",
+      "lag(?:s|gy|ging)?",
+      "stuck",
+      "sticks? out|sticking out",
+      "wrong(?:ly)?|incorrect(?:ly)?",
+      "fail(?:s|ed|ing|ure)?",
+      "glitch(?:es|y)?",
+      "previously|used to (?:be|take|work|show|run|open|load)",
+      "as before|like before",
+      "(?:doesn['’]t|does not|don['’]t|do not|won['’]t|will not|can['’]t|cannot|isn['’]t|is not|no longer|stopped) (?:show|appear|reappear|run|open|sav|load|start|respond|work|speak|talk|play|hear|click)\\p{L}*"
+    ],
+    "module": [
+      "modules?",
+      "subsystems?",
+      "sub-systems?"
+    ],
+    "chinhNho": [
+      "(?:change|rename|update) (?:the )?(?:text|wording|label|colou?r|name|size|icon|position|font|title)s?",
+      "renam(?:e|es|ed|ing)",
+      "should (?:read|say)",
+      "typos?|spelling",
+      "colou?rs?",
+      "font size|text size",
+      "align(?:s|ed|ing)?|cent(?:er|re)(?:ed)?",
+      "bigger|larger|smaller|brighter|darker|bolder|lighter|wider|narrower|thinner|thicker"
+    ],
+    "tinhNang": [
+      "add(?:s|ed|ing)?",
+      "allow(?:s|ed|ing)?",
+      "let (?:users?|me|people|them|the user)",
+      "(?:be )?able to",
+      "support(?:s|ed|ing)?",
+      "integrat(?:e|es|ed|ing|ion)",
+      "export(?:s|ed|ing)?",
+      "import(?:s|ed|ing)?",
+      "creat(?:e|es|ed|ing)",
+      "modes?"
+    ],
+    "giaoDien": [
+      "screens?|on-screen",
+      "display(?:s|ed|ing)?",
+      "shows?|showing|shown|appear(?:s|ed|ing)?",
+      "buttons?|icons?|menus?|tray|windows?|dialogs?|tooltips?",
+      "layout|misalign(?:ed)?|overlap(?:s|ping)?|cut off|sticks? out|sticking out",
+      "colou?rs?|fonts?|font size|text size|blank|flicker(?:s|ing)?|animation",
+      "images?|pictures?|sprites?"
+    ]
+  },
+  "tai_nguyen": [
+    {
+      "ten": "an account or password",
+      "mau": "passwords?|accounts?|log(?:-| )?ins?|sign(?:-| )?(?:in|up)s?"
+    },
+    {
+      "ten": "an access key",
+      "mau": "(?:api|access|secret|license|licence) keys?|tokens?|credentials?"
+    },
+    {
+      "ten": "payment",
+      "mau": "payments?|pay|paying|paid|checkout|billing|money transfers?|transfer(?:ring)? money|fees?|subscriptions?"
+    },
+    {
+      "ten": "an external service that needs a key",
+      "mau": "gemini|openai|firebase|supabase|stripe|aws|google cloud|azure"
+    },
+    {
+      "ten": "touching a real system",
+      "mau": "production|(?:real|live) (?:servers?|systems?|data)|deploy\\p{L}*|send(?:s|ing)? (?:an? )?(?:emails?|e-mails?|sms|text messages?)|sms"
+    }
+  ],
+  "luon_dung": [
+    {
+      "ten": "a legal matter",
+      "mau": "legal(?:ly)?|lawful(?:ly)?|unlawful(?:ly)?|licen[cs](?:e|es|ed|ing)|copyright(?:s|ed)?|trademarks?|terms of (?:use|service)|privacy polic(?:y|ies)|gdpr|consent"
+    },
+    {
+      "ten": "security",
+      "mau": "security|encrypt\\p{L}*|decrypt\\p{L}*|permissions?|authenticat\\p{L}*|authori[sz]\\p{L}*|vulnerab\\p{L}*|sandbox\\p{L}*"
+    },
+    {
+      "ten": "real or personal data",
+      "mau": "personal (?:data|information)|(?:user|customer|production)(?:['’]s)? data|(?:delet|eras|wip)(?:e|es|ed|ing) (?:the |all |any |every )?(?:user |saved |stored )?(?:data|files?|records?|history|notes?)|backups?"
+    }
+  ]
+}

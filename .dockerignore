@@ -1,0 +1,13 @@
+# Build context of the release image (ci/Dockerfile, target release): only what HalterX runs.
+# An allow list, so a file that is on the disk but not in git (keys, node_modules, notes) never reaches the image.
+*
+!.claude-plugin
+!ci
+!core
+!plugin
+!scripts
+!templates
+!vendor
+**/.secrets.env
+**/node_modules
+**/.git

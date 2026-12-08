@@ -1,0 +1,1 @@
+The manifest of an accepted work item is replaced by the results of a re-run. K12 must report red.

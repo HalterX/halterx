@@ -1,0 +1,8 @@
+HalterX
+Copyright 2026 The HalterX authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes the Halter core, pinned in vendor/halter/ (the source commit and the sha256 of every file are in
+vendor/halter/VERSION). The Halter core is licensed under the Apache License, Version 2.0; its license text is in
+vendor/halter/LICENSE.

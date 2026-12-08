@@ -1,0 +1,48 @@
+{
+  "about": "Halter core tests (vendor/halter) known to fail, per platform. Read by ci/core-tests.mjs (DEC 0005): any other failure is red, and so is a listed one that now passes, unless it is marked flaky (it depends on timing). Review this list on every pin update.",
+  "failures": [
+    {
+      "file": "vendor/halter/core/khoi-tao/cai-plugin.test.mjs",
+      "test": "the local marketplace points at the harness plugin, same name and version; the plugin has all 7 agents",
+      "platforms": ["linux", "darwin", "win32"],
+      "reason": "reads .claude-plugin/marketplace.json at the root of the Halter repo, which the pin does not copy into vendor/"
+    },
+    {
+      "file": "vendor/halter/core/thu-dau-cuoi.test.mjs",
+      "test": "the gate and the guardrails work on a real git repo",
+      "platforms": ["linux", "darwin", "win32"],
+      "reason": "copies .githooks/ from the root of the Halter repo, which the pin does not copy into vendor/"
+    },
+    {
+      "file": "vendor/halter/core/dieu-phoi/theo-doi.test.mjs",
+      "test": "shortening paths: relative inside the project, ~ for the home directory, never shows the user name",
+      "platforms": ["linux", "darwin"],
+      "reason": "the runner-watch tests hardcode Windows paths (C:\\Users\\..., D:\\...); that part only runs on people's machines"
+    },
+    {
+      "file": "vendor/halter/core/dieu-phoi/theo-doi.test.mjs",
+      "test": "summary of a running run: status, readable action names, rejected command, message with paths hidden",
+      "platforms": ["linux", "darwin"],
+      "reason": "the runner-watch tests hardcode Windows paths (C:\\Users\\..., D:\\...); that part only runs on people's machines"
+    },
+    {
+      "file": "vendor/halter/core/dieu-phoi/theo-doi.test.mjs",
+      "test": "formatting: never prints tool output, numbers the actions, limits how many are shown",
+      "platforms": ["linux", "darwin"],
+      "reason": "the runner-watch tests hardcode Windows paths (C:\\Users\\..., D:\\...); that part only runs on people's machines"
+    },
+    {
+      "file": "vendor/halter/core/dieu-phoi/goi.test.mjs",
+      "test": "slices on a real repo with verification by risk: two low slices measured together, a high slice red then green, graded alone, sent back once; the build is done with the last slice",
+      "platforms": ["linux", "darwin"],
+      "flaky": true,
+      "reason": "a Dev run counts as after a send-back when both have the same millisecond (the core compares the times with >=); on a fast machine the slice's Dev run and its red gate fall in one millisecond, on some runs only. Halter's central slice orchestration, which HalterX does not use (DEC 0006)"
+    },
+    {
+      "file": "vendor/halter/core/do/toc-do.test.mjs",
+      "test": "the PM sessions: transcripts of the project folder that no runner started, priced with the price table",
+      "platforms": ["linux", "darwin"],
+      "reason": "hardcodes a Windows project path (D:\\AI\\du-an); Halter's measure of PM sessions, which HalterX does not use (DEC 0006)"
+    }
+  ]
+}

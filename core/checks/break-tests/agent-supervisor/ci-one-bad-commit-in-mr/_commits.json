@@ -1,0 +1,26 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-2-agent@example.com",
+    "message": "s1\n\nAgent: dev\nOn-behalf-of: dev-2\nModel: anthropic/claude-sonnet-5-5\nStory: ABC-101\n",
+    "files": [
+      "src/a.js"
+    ]
+  },
+  {
+    "sha": "bbbbbbbb2",
+    "author_email": "dev-2-agent@example.com",
+    "message": "s1 continued\n\nAgent: dev\nOn-behalf-of: dev-2\n",
+    "files": [
+      "src/b.js"
+    ]
+  },
+  {
+    "sha": "cccccccc3",
+    "author_email": "dev-2@example.com",
+    "message": "Manual fix\n\nAgent: human\n",
+    "files": [
+      "src/c.js"
+    ]
+  }
+]

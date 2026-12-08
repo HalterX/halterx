@@ -1,0 +1,1 @@
+`test_nhanh` fails on every try with vitest's machine error ("Timeout waiting for worker"). K5 runs it again twice, as it does for an overloaded machine, and must still report red: a retry never turns a command that keeps failing into green (creature-hunter-x lesson L-0008, 07/12/2026).

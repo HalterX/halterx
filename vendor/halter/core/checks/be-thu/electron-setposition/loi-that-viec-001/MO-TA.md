@@ -1,0 +1,1 @@
+Break test for K11: the exact file src/main/cua-so-mascot.mjs of the Mascot AI app at commit 9b1814e (VIEC-001 before the fix), with two uses of setPosition that make the window grow (lesson L-0006). K11 must report red.

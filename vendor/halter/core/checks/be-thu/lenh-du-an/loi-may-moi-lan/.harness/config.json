@@ -1,0 +1,6 @@
+{
+  "lenh": {
+    "test_nhanh": "node -e \"console.error('Error: Timeout waiting for worker to respond'); process.exit(1)\"",
+    "test": ""
+  }
+}

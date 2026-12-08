@@ -1,0 +1,11 @@
+{
+  "name": "halterx",
+  "owner": { "name": "HalterX" },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./plugin",
+      "description": "HalterX: harness for agile teams (PO, PM, BA, Dev, QA, SM). Agents of the 7 roles and the /harness:* commands."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "edit_permissions": {
+    "pm": [
+      "docs/requests/**",
+      ".harness/work-items/*/proposals/**",
+      ".harness/work-items/*/events.jsonl"
+    ],
+    "ba": [
+      "docs/prd/**",
+      ".harness/work-items/*/proposals/**",
+      ".harness/work-items/*/events.jsonl"
+    ],
+    "dev": [
+      "src/**",
+      "docs/**",
+      ".harness/work-items/*/proposals/**",
+      ".harness/work-items/*/events.jsonl"
+    ],
+    "qa": [
+      "tests/acceptance/**",
+      ".harness/work-items/*/evidence/**",
+      ".harness/work-items/*/proposals/**",
+      ".harness/work-items/*/events.jsonl"
+    ]
+  },
+  "role_zones": [
+    {
+      "path": "src/**",
+      "write": [
+        "dev"
+      ],
+      "approve": []
+    }
+  ]
+}

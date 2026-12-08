@@ -1,0 +1,8 @@
+{
+  "ignore": ["vendor/halter/**", "core/checks/break-tests/**", "core/checks/core-break-tests/**"],
+  "commands": {
+    "lint": "",
+    "typecheck": "",
+    "test": "node --test \"core/**/*.test.mjs\" \"scripts/**/*.test.mjs\""
+  }
+}

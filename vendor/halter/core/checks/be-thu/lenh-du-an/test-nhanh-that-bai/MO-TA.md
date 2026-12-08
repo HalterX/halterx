@@ -1,0 +1,1 @@
+The `test_nhanh` command (the tests run at every commit) declared in the config exits with code 4. K5 must report red: once a project declares tests to run at every commit, red tests must not get through the gate (seen for real in the mascot app: Dev committed with 4 unit tests still red, VIEC-002 slice 2d round 4).

@@ -1,0 +1,1 @@
+The PO accepted wave 1 of VIEC-007; wave 2 is being built. QA adds a new screenshot (bang-chung/ac05.png), appends AC-05 to the work item's manifest.json, and the wave 2 report writes its snapshot dot-2/manifest.json (wave 2 is not accepted). None of this touches what the PO accepted in wave 1. K12 must not report red.

@@ -1,0 +1,6 @@
+.secrets.env
+node_modules/
+# Machine-specific: written by /harness:setup on each machine, never committed
+.harness/halterx.local
+.harness/halter.local
+.claude/settings.local.json

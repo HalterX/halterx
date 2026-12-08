@@ -1,0 +1,1 @@
+Break test for K13: the human-written part is only a few lines, but a long history is copied between the two marker lines of the generated block (over 12 KB) to dodge the ceiling of the human-written part. The check must report red.

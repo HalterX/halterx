@@ -1,0 +1,20 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-1-agent@example.com",
+    "message": "Work\n\nAgent: dev\nOn-behalf-of: dev-1\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "src/form.js",
+      ".harness/work-items/ABC-101/proposals/prd-change.md"
+    ]
+  },
+  {
+    "sha": "bbbbbbbb2",
+    "author_email": "dev-1-agent@example.com",
+    "message": "Work\n\nAgent: qa\nOn-behalf-of: dev-1\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "tests/acceptance/form.spec.js",
+      ".harness/work-items/ABC-101/evidence/ac-01.png"
+    ]
+  }
+]

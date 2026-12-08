@@ -1,0 +1,15 @@
+{
+  "homeWritten": "Wrote the HalterX path ({path}) to {file}.",
+  "noClaude": "Could not run the claude command ({reason}). Install Claude Code first.",
+  "marketAdded": "Added marketplace {name} ({path}).",
+  "marketAddFailed": "Could not add the marketplace:\n{output}",
+  "marketUpdated": "Marketplace {name} was already there; refreshed it.",
+  "marketUpdateFailed": "Could not refresh the marketplace:\n{output}",
+  "upToDate": "{plugin} {version} is installed; nothing to do.",
+  "updated": "Updated {plugin} from {from} to {to}.",
+  "updateFailed": "Could not update the plugin:\n{output}",
+  "installed": "Installed {plugin} {version}.",
+  "installFailed": "Could not install the plugin:\n{output}",
+  "done": "Done. Restart Claude Code and type /agents to see harness:pm, harness:ba…; in a product repo, run /harness:setup.",
+  "error": "Install did not finish: {message}"
+}

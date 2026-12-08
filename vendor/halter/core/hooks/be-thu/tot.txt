@@ -1,0 +1,59 @@
+# Each line is a normal command that the hook chan-lenh.mjs must NOT block (check K10).
+# If the rules produce many false positives, users will turn the hook off, so this list matters as much as the bad list.
+git status
+node .harness/chay.mjs nang-cap --xem-truoc
+node .harness/chay.mjs khoi-tao/nang-cap.mjs --xem-truoc --khong-keo
+node --test core/khoi-tao/nang-cap.test.mjs
+cat core/khoi-tao/nang-cap.mjs
+git commit -m "Docs: node .harness/chay.mjs nang-cap upgrades a project"
+echo "Run: node .harness/chay.mjs nang-cap"
+git add -A
+git commit -m "Them tinh nang dang nhap"
+git commit -F .git/thong-diep.txt
+git commit -m "Fix the gate" ; tail -n 5 core/gate.mjs
+git commit -m "Fix the gate" && git log -n 3 --oneline
+git commit -m "Hook: a later command's -n is not the commit's -n"
+git commit -am "Runner: close the session"
+git log -n 5 --grep commit
+git push origin chang-2
+git push
+git config core.hooksPath
+git restore src/a.js
+git checkout -- src/a.js
+rm -rf .tmp-chup
+rm -rf node_modules
+rm -rf dist build
+rm tep-cu.txt
+rm -f a.log
+Remove-Item -Recurse -Force .\node_modules
+node core/gate.mjs --nhanh
+node core/gate.mjs --nhanh || echo do
+set -o pipefail; node core/gate.mjs --nhanh | tee log.txt
+npm run deploy:uat
+node tools/deploy.mjs --moi-truong=uat
+echo "API_KEY=$API_KEY" > .env.example
+grep -r "secrets" docs
+sed -n '1,20p' tep.txt
+node -e "console.log(1+1)"
+npm test
+cat > a.sh <<'EOF'⏎echo $HOME⏎EOF
+# Normal file edits
+TEP src/main/index.mjs
+TEP .gitignore
+TEP .githooks/pre-commit
+TEP docs/git/config-huong-dan.md
+TEP-DU-AN src/a.js
+TEP-DU-AN .harness/viec/VIEC-001/trang-thai.json
+TEP-DU-AN tests/nghiem-thu/a.test.js
+# Other subagent types stay allowed
+AGENT Explore
+AGENT general-purpose
+AGENT fork
+AGENT harness:helper
+AGENT dev
+cat .harness/tu-chu-ha.jsonl
+git add .harness/tu-chu-ha.jsonl
+git add .harness/tu-chu-ha.jsonl .harness/viec && git commit -m "Accept VIEC-004"
+git diff --stat HEAD -- .harness/tu-chu-ha.jsonl
+node core/dieu-phoi/tu-chu.mjs --goc . --danh-gia
+TEP .harness/tu-chu.json

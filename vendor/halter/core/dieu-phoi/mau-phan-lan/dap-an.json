@@ -1,0 +1,13 @@
+{
+  "_mo_ta": "Lane answer key for AC C6-1 (spec section 5, C6). Lanes per spec section 7.2. YC-10 is the real request YC-001 of the sample app. English requests, classified with the English rules (core/i18n/en/phan-lan-rules.json).",
+  "YC-01.md": "chinh-nho",
+  "YC-02.md": "sua-loi",
+  "YC-03.md": "tinh-nang",
+  "YC-04.md": "module-moi",
+  "YC-05.md": "mvp",
+  "YC-06.md": "sua-loi",
+  "YC-07.md": "tinh-nang",
+  "YC-08.md": "chinh-nho",
+  "YC-09.md": "sua-loi",
+  "YC-10.md": "mvp"
+}

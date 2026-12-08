@@ -1,0 +1,4 @@
+Fix a path in the test
+
+Agent: human
+Override-reason: renamed the src folder, QA 1 agreed in chat

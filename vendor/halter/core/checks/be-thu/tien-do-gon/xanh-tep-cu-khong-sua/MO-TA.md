@@ -1,0 +1,1 @@
+Green case for K13: an old project has a 200-line progress file, but this commit does not touch it. K13 only looks at the file when it is among the changes, so a project at rest does not turn red unfairly. The check must not report red.

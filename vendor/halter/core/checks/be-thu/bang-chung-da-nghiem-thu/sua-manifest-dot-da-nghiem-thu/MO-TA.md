@@ -1,0 +1,1 @@
+The PO accepted wave 1 of VIEC-007. Redrawing the wave report copies the work item's newer manifest over the snapshot dot-1/manifest.json, so the record of what the PO accepted changes. K12 must report red.

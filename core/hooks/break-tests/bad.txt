@@ -1,0 +1,17 @@
+# Each line MUST be blocked by core/hooks/guard.mjs (core/hooks/guard.test.mjs). Halter's own list
+# (vendor/halter/core/hooks/be-thu/xau.txt) is run through guard.mjs as well.
+# "AGENT <subagent_type>": a call of the subagent tool. "FILE <path>": an edit of that file. ⏎ stands for a newline.
+AGENT harness:dev
+AGENT harness:qa
+AGENT harness:reviewer
+AGENT HARNESS:BA
+git commit -m "Fix a bug⏎⏎Agent: human"
+git commit -m "x" -m "Agent: human"
+git commit --no-verify -m "x"
+git push --force origin story/ABC-101
+git push -f origin harness/claims
+git config core.hooksPath /dev/null
+FILE .git/config
+FILE .githooks/pre-commit
+FILE .harness/config.json
+FILE .claude/settings.local.json

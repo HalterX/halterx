@@ -1,0 +1,1 @@
+Break test for K8: the message has two "Agent:" lines with different names (qa at the top, dev in the last paragraph). K8 used to take the first line. It is unclear who is making the change; the check must report red.

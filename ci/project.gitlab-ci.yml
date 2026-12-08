@@ -1,0 +1,47 @@
+# HalterX jobs for a product repo (spec 6.7, 6.9, 6.11). A project includes this file from the HalterX repo at the tag it
+# pins, and sets HALTERX_IMAGE to the HalterX image of the same tag (its .gitlab-ci.yml, written by /harness:init):
+#
+#   variables:
+#     HALTERX_IMAGE: "$CI_REGISTRY/<group>/halterx:v0.5.1"
+#   include:
+#     - project: "<group>/halterx"
+#       ref: "v0.5.1"
+#       file: "/ci/project.gitlab-ci.yml"
+#
+# Each job is one line: the logic is in ci/jobs.mjs, tested in HalterX and run the same way on a machine by
+# scripts/ci-local.mjs. The job stops when the image's HalterX version is not the one .harness/config.json pins.
+# Turn on "Pipelines must succeed" in the project's merge request settings: these jobs then block the merge.
+# The claims ledger (harness/claims) is checked in every MR and main pipeline, and by halterx:claims in a pipeline schedule
+# on the default branch (Build > Pipeline schedules, e.g. hourly): the ledger branch holds no .gitlab-ci.yml, so a push to
+# it starts no pipeline. The project's own jobs (build, its tests: K5 is not run here) may skip scheduled pipelines:
+# add  - if: $CI_PIPELINE_SOURCE == "schedule"  with  when: never  to their rules.
+
+.halterx:
+  image: $HALTERX_IMAGE
+  variables:
+    GIT_DEPTH: "0"            # the checks walk the commits of the MR and read other branches: full history
+  interruptible: true
+
+halterx:gate:
+  extends: .halterx
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - node "$HALTERX_HOME/ci/jobs.mjs" change-request
+
+halterx:main:
+  extends: .halterx
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - node "$HALTERX_HOME/ci/jobs.mjs" main
+
+halterx:claims:
+  extends: .halterx
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - node "$HALTERX_HOME/ci/jobs.mjs" claims

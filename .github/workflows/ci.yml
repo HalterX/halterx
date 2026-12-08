@@ -1,0 +1,34 @@
+# CI of HalterX itself, on Linux, macOS and Windows: the same steps as `node scripts/check-linux.mjs` on a machine
+# (ci/self-check.mjs). Product repos do not run this workflow; they call halterx.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Bytes as in the repository on every OS: the pinned core is checked by hash (T7), the break tests by their bytes.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The tests commit in temporary repositories and expect a git identity, as on a developer machine.
+      - run: |
+          git config --global user.name "halterx-ci"
+          git config --global user.email "ci@example.com"
+      - run: node ci/self-check.mjs

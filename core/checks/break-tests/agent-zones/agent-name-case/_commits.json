@@ -1,0 +1,10 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-1-agent@example.com",
+    "message": "Work\n\nAgent: DEV\nOn-behalf-of: dev-1\nModel: anthropic/claude-sonnet-5-5\n",
+    "files": [
+      "docs/requests/R-001.md"
+    ]
+  }
+]

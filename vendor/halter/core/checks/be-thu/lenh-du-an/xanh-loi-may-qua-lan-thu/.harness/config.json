@@ -1,0 +1,6 @@
+{
+  "lenh": {
+    "test_nhanh": "node -e \"if (process.env.HARNESS_LAN_THU === '1') { console.error('Error: Timeout waiting for worker to respond'); process.exit(1) }\"",
+    "test": ""
+  }
+}

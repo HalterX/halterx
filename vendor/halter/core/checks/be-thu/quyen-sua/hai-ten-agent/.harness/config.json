@@ -1,0 +1,10 @@
+{
+  "quyen_sua": {
+    "dev": [
+      "src/**"
+    ],
+    "qa": [
+      "tests/nghiem-thu/**"
+    ]
+  }
+}

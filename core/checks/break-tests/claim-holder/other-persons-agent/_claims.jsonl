@@ -1,0 +1,4 @@
+{"id":"01M9AE35M0J656QK4G2Z9KQM6Q","item":"ABC-101/s1","op":"claim","holder":"dev-2","by":"dev-2","at":"2026-12-08T09:00:00.000Z","reason":null}
+{"id":"01M9AE35M16B1G2TKEZYN9KZ6J","item":"ABC-101/qa","op":"claim","holder":"qa-1","by":"harness-ci","at":"2026-12-08T09:00:00.000Z","reason":null}
+{"id":"01M9AE35M2JD37S1H7RK3P2701","item":"ABC-102/s1","op":"claim","holder":"dev-2","by":"dev-2","at":"2026-12-08T09:00:00.000Z","reason":null}
+{"id":"01M9ARCRG3N9WSRK0FX9Q3GB5P","item":"ABC-102/s1","op":"transfer","holder":"dev-3","by":"dev-2","at":"2026-12-08T12:00:00.000Z","reason":"Dev 3 knows the payment module"}

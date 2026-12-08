@@ -1,0 +1,38 @@
+{
+  "don_vi": "USD / million tokens",
+  "nguon": "Derived from costUSD of 51 claude -p run(s) (core/do/suy-bang-gia.mjs)",
+  "luc": "2026-12-01T02:38:35.850Z",
+  "he_so": {
+    "doc_cache_so_voi_input": 0.1,
+    "ghi_5m_so_voi_ghi_1h": 0.625
+  },
+  "model": {
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "doc_cache": 0.01,
+      "ghi_cache_1h": 0.2,
+      "ghi_cache_5m": 0.125,
+      "so_mau": 23,
+      "sai_so_lon_nhat": 0
+    },
+    "claude-sonnet-5-5": {
+      "input": 1,
+      "output": 9.999,
+      "doc_cache": 0.1,
+      "ghi_cache_1h": 4,
+      "ghi_cache_5m": 2.5,
+      "so_mau": 21,
+      "sai_so_lon_nhat": 0
+    },
+    "claude-opus-5-5": {
+      "input": 2,
+      "output": 19.998,
+      "doc_cache": 0.2,
+      "ghi_cache_1h": 8.001,
+      "ghi_cache_5m": 5.001,
+      "so_mau": 7,
+      "sai_so_lon_nhat": 0
+    }
+  }
+}

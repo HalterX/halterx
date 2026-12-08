@@ -1,0 +1,41 @@
+# {{TEN}}
+
+{{MO_TA}}
+This project uses the Halter harness: gates, per-agent edit permissions, evidence, acceptance reports, a learning log.
+The source of truth is the approved spec in `docs/dac-ta/`. Read the relevant acceptance criteria (AC) before starting work.
+
+## Status
+Scaffolded by the scaffolder on {{NGAY}}. Work in progress and the first thing to do in a session: `docs/tien-do.md` (kept by the PM). This line does not need editing per work item.
+
+## Map
+| What you need | Where |
+|---|---|
+| Progress, handover between sessions (the orchestrator session reads it at the start; other agents follow their handoff and need not read it) | `docs/tien-do.md` |
+| The PO's requests (one file per request) | `docs/yeu-cau/` |
+| Specs and acceptance criteria AC-xx (only the BA writes) | `docs/dac-ta/` |
+| Product decision log (append-only) | `docs/quyet-dinh/` |
+| Feature map as seen by the user | `docs/ban-do-tinh-nang.md` |
+| The PO's taste | `docs/ho-so-gu.md` |
+| Acceptance tests (only QA writes) | `tests/nghiem-thu/` |
+| Harness configuration: test commands, edit permissions, how agents run | `.harness/config.json` |
+| State of each work item, evidence, reports, handoffs | `.harness/viec/` |
+| Learning log, cost log (append-only) | `.harness/so-hoc.jsonl`, `.harness/chi-phi.jsonl` |
+| Halter harness: gate, runner, 7 agents, guides. Run commands in Halter's `core/` through the launcher (this machine's Halter path is in a local file, not committed) | `node .harness/chay.mjs <file in core/> …` |
+
+## Mandatory rules
+1. Before reporting done, run `node .harness/chay.mjs gate --nhanh` from this folder. It must exit with code 0; paste the real output verbatim into the report.
+2. The end of the commit message has an `Agent: <ten>` line (right above `Co-Authored-By`, no blank line in between). Edit only inside your own zone per `quyen_sua`; check K8 blocks anything outside it. Stage files by naming them (`git add <path>`), never `git add -A` or `git add .`: another agent may be working in the same folder.
+3. Do not edit `.harness/config.json`, `.githooks/`, `.claude/`: those belong to the PO. If a change is needed, write a proposal in `.harness/viec/<ma>/de-xuat/`.
+4. Never loosen acceptance tests to get green. Never copy keys or passwords into the repo; keys live in `.secrets.env` (ignored by git).
+5. Documents and messages are written in English.
+6. The harness agents (BA, Architect, Dev, QA, Reviewer, Retro) run only through the runner, as `chay_agent` in `.harness/config.json` says: `node .harness/chay.mjs runner/chay-tuong-tac.mjs --mo-tab --viec <ma> --agent <vai> --prompt-tep <handoff> --bao-xong <file>`. Never call `harness:<vai>` as a subagent: the hook blocks it, and the step cannot be marked done without the runner's run.
+7. A commit refused because git's lock file `index.lock` (in the `.git` folder) exists: wait 2 minutes and try again; still there after 10 minutes, stop and say so in your report. Never delete it: the PM checks it with `dieu-phoi/khoa-git.mjs`. A K5 red that says it ran out of time or failed on a machine error is not a fault of the code: wait a few minutes before the next try, never retry in a loop.
+
+## Calling subagents (sessions that delegate, usually the PM's)
+A subagent does not see the conversation, does not know this project's pitfalls, and runs a weaker model: its result is only as good as your brief.
+1. Delegate only work with clear boundaries: reading or reviewing many files or images, research, collecting numbers, checking a report against git, writing test cases from an approved spec. Work that needs design judgment, or that a brief cannot fully describe, you do yourself.
+2. Plan first, brief second. The brief is detailed enough that a weaker model does not have to guess: the goal and the work item or AC it serves; **files it may edit and files it must not touch**; inputs to read; function names, sample code, input → output examples when relevant; **a measurable done criterion** (which command, what result); related pitfalls copied verbatim from `docs/tien-do.md`; the report format.
+3. Always name the model when calling, **lower than your own**: lookups, counting, reading files, collecting numbers → the lightest model that can do it (haiku); writing code or test cases from a detailed spec, reviewing images → a mid-tier model (sonnet). Do not delegate what the brief cannot fully describe.
+4. Subagents do not commit, push or deploy, and do not touch the real environment; two subagents never edit the same file in parallel. Work that must be committed under a role goes to that role through the runner.
+5. The report must have: files changed, commands run with their real output, uncertain points.
+6. Accept independently: do not trust the report. Read the diff, run the gate, look at the images when there is a UI; only then use the result. A subagent's opinion never replaces the Reviewer's grading or the PO's decision.

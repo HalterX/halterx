@@ -1,0 +1,17 @@
+{
+  "cdp.timeout": "Waited {ms} ms and the condition is still not met{lastError}.",
+  "cdp.lastError": " (last error: {message})",
+  "cdp.connectFailed": "Cannot connect to {url}",
+  "cdp.evalError": "Expression failed: {detail}",
+
+  "electron.unknownError": "error",
+
+  "manHinh.psFailed": "PowerShell failed (code {code}): {output}",
+  "manHinh.noBackdrop": "The screen has no backdrop yet: call moNenPhuKin() before capturing, so the user's personal windows do not get into the image (lesson L-0004).",
+  "manHinh.unknownMouseStep": "Unknown mouse action: {step}",
+  "manHinh.backdropFailed": "Could not put up the screen backdrop; stopping so the user's windows are not captured. Common causes: (1) the command was launched from an agent session or a background process, and Windows does not let the window go on top: the PO should type the command in a terminal themselves and then leave the machine; (2) the user is using the machine: wait about 2 minutes after the PO leaves the machine and run again.",
+
+  "manifest.badResult": "Result \"{result}\" is not valid for {ma}.",
+  "manifest.passWithoutEvidence": "{ma}: cannot record \"dat\" without evidence (P3).",
+  "manifest.noScript": "QA has no script for this criterion yet"
+}

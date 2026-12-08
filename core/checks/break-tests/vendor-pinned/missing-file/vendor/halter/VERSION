@@ -1,0 +1,11 @@
+{
+  "source": "Halter",
+  "commit": "0000000",
+  "paths": [
+    "core"
+  ],
+  "files": {
+    "core/a.mjs": "037ecd1db38c230c248787e60fd7bfc0cb0101b187b59535b6e7483be762d350",
+    "core/b.mjs": "b5d546753d33709dff508a6f2c2e547f432267fbb05b68d3da74fa5f7bda9f7a"
+  }
+}

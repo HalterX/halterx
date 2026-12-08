@@ -1,0 +1,36 @@
+# {{NAME}}
+
+{{DESCRIPTION}}
+
+## Status
+HalterX harness {{VERSION}} installed on {{DATE}}. Sprints in `.harness/sprints/`, each story's work in `.harness/work-items/`.
+
+<!-- halterx:block -->
+## HalterX harness
+The team works in sprints: people set intent, decide and accept; each role's agent does the main work, and people may code alongside.
+
+### Map
+| What | Where |
+|---|---|
+| Requests, backlog items | `docs/requests/` |
+| A story's PRD and AC | `docs/prd/` (one folder per story) |
+| Decisions, append-only | `docs/decisions/` |
+| QA's acceptance tests | `tests/acceptance/` |
+| Edit zones of people by role (`role_zones`) and of agents (`edit_permissions`), test command, pinned harness version | `.harness/config.json` |
+| People, roles, git emails | `.harness/team.json` |
+| A story's events, slice plan, evidence | `.harness/work-items/` |
+| Who approves which file: generated from the two files above, never edited by hand | `CODEOWNERS` |
+
+### Commands
+- Gate: `node .harness/run.mjs gate --fast` (the pre-commit hook runs it), `--full` before opening a {{CHANGE_REQUEST}}.
+- Claim and release work: `/harness:claim`, or `node .harness/run.mjs claim|release|status <item>`.
+- Link this clone with HalterX on this machine: `/harness:setup` (run it again after a new clone or after moving the HalterX folder).
+
+### Rules
+1. Claim the item in the ledger before working, then work on that item's branch; commits on a branch of an item someone else holds are blocked by CI.
+2. People edit only their role's zone; agents edit only their agent role's zone. To change something outside it, write a proposal for the zone's owner.
+3. A role's agent runs through `/harness:run <role>`, never as a subagent. Every commit ends with an `Agent:` line: a person writes `Agent: human`, an agent writes `Agent: <role>`; an agent never signs for a person.
+4. Never skip the gate, never force-push, never edit `.githooks/`, `.harness/config.json`, `.harness/team.json` from an agent session.
+5. Never change a check to make it green. Never read, print or commit keys; keys live outside the repo.
+6. Regenerate `CODEOWNERS` with `node .harness/run.mjs codeowners --write` after changing zones or `team.json`.
+7. If the session opens with a warning that this clone is not linked, run `/harness:setup` before anything else.

@@ -1,0 +1,1 @@
+Break test for K8 (seen for real in ghi-chu 01/12, debt 8): "Agent: dev" stands in a paragraph of its own, with a blank line before "Co-Authored-By", so git does not treat it as a trailer. The check must report red.

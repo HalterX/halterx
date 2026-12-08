@@ -1,0 +1,9 @@
+.secrets.env
+node_modules/
+.tmp*/
+# Machine-specific (written by the scaffolder when it links the project to Halter on that machine; D13)
+.harness/halter.local
+.harness/codex.local
+.claude/settings.local.json
+# Upgrade proposals for the PO to compare and apply (node .harness/chay.mjs nang-cap); not committed
+.harness/nang-cap/

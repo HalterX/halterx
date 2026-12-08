@@ -1,0 +1,12 @@
+[
+  {
+    "sha": "aaaaaaaa1",
+    "author_email": "dev-2@example.com",
+    "committer_email": "dev-2@example.com",
+    "committer_date": "2026-12-08T08:00:00.000Z",
+    "message": "Code\n\nAgent: human\n",
+    "files": [
+      "src/a.js"
+    ]
+  }
+]

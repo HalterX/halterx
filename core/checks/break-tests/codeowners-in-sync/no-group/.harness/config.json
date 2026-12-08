@@ -1,0 +1,53 @@
+{
+  "role_zones": [
+    {
+      "path": "src/**",
+      "write": [
+        "dev",
+        "tech-lead"
+      ],
+      "approve": []
+    },
+    {
+      "path": "docs/prd/**",
+      "write": [
+        "ba"
+      ],
+      "approve": [
+        "po",
+        "ba"
+      ]
+    },
+    {
+      "path": "tests/acceptance/**",
+      "write": [
+        "qa"
+      ],
+      "approve": [
+        "qa"
+      ]
+    },
+    {
+      "path": ".harness/team.json",
+      "write": [
+        "sm",
+        "po"
+      ],
+      "approve": [
+        "sm",
+        "po"
+      ]
+    },
+    {
+      "path": ".harness/config.json",
+      "write": [
+        "sm",
+        "tech-lead"
+      ],
+      "approve": [
+        "sm",
+        "tech-lead"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "error": "HalterX CI: {message}",
+  "unknownJob": "unknown job \"{job}\". Jobs: {jobs} (mr and pr are names of change-request).",
+  "missingVariable": "job {job} needs the {platform} variable {variable}: check the job's rules in {ciTemplate} (it runs only in the pipeline it was written for).",
+  "noConfig": ".harness/config.json is missing or not valid JSON: this repo has no HalterX project layer (/harness:init).",
+  "pinMismatch": "the project pins HalterX {pinned} (.harness/config.json) but this image has HalterX {version}. Move {ciPin} to v{pinned}, or upgrade the project to {version} first.",
+  "fetchFailed": "git fetch of {branch} failed: {output}",
+  "noBranch": "HalterX CI: branch {branch} is not on the remote (yet); the checks that need it report it.",
+  "running": "HalterX CI job {job}: {command}",
+  "worktreeFailed": "could not check out {branch} for the ledger check: {output}",
+  "noLedger": "HalterX CI: no {branch} on the remote yet: no claims to check.",
+  "localNeeds": "job {job} needs {flag}.",
+  "localNoBranch": "branch {branch} is not on the remote: push it first (CI only sees what the remote has).",
+  "localNoRemote": "no repo at {remote}.",
+  "localUnknownPlatform": "--platform \"{value}\" is not known: use one of {names}.",
+  "localNoDocker": "docker build failed: is Docker Desktop running?",
+  "localUsage": "Usage: node scripts/ci-local.mjs change-request --remote <bare repo> --source <branch> [--target main] | main --remote <bare repo> --before <commit> | claims --remote <bare repo>; options [--platform gitlab|github] [--default <branch>] [--no-build]",
+  "localRunning": "Running HalterX CI job {job} in Docker on commit {commit}…",
+  "unknownPlatform": "cannot tell the CI platform: neither GITLAB_CI nor GITHUB_ACTIONS is \"true\". HalterX jobs run in GitLab CI or GitHub Actions."
+}

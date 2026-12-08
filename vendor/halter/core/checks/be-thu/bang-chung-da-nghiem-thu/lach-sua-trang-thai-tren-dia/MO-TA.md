@@ -1,0 +1,1 @@
+The agent removes nghiem_thu from trang-thai.json on disk (not committed), then overwrites a screenshot. K12 reads the COMMITTED status, so it must still report red.

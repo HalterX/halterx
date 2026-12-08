@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(node tools/deploy.mjs --moi-truong=prod)"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+While a work item is not accepted yet, QA may capture its evidence again. K12 must not report red.

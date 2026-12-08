@@ -1,0 +1,23 @@
+{
+  "vendor.usage": "Usage: node scripts/update-vendor.mjs --source <Halter repo folder> --commit <commit or tag>",
+  "vendor.done": "Copied {files} Halter files at commit {commit} into {dir}/ and wrote VERSION. Commit this change on its own, naming the old and new commits in the message.",
+  "vendor.failed": "Could not update the Halter core: {message}",
+  "vendor.notBlob": "git returned an object that is not a file ({sha}).",
+  "vendor.unsupportedEntry": "{path} has mode {mode} (symbolic link or submodule); vendor/halter/ takes regular files only.",
+  "vendor.empty": "Commit {commit} has no files under {paths}.",
+  "release.usage": "Usage: node scripts/export-release.mjs --out <empty folder> [--ref <commit or tag>] [--deny-file <file>] | --scan <folder> [--deny-file <file>]",
+  "release.outNotEmpty": "{out} is not empty: export into a new or empty folder.",
+  "release.exported": "Exported {count} files of commit {commit} into {dir}.",
+  "release.findings": "Findings ({count}): the release must not go out like this.",
+  "release.warnings": "Warnings ({count}): references to documents the release does not have, or findings in the pinned Halter core.",
+  "release.more": "  … and {count} more.",
+  "release.green": "Release scan: clean.",
+  "release.red": "Release scan: RED. Fix the findings in this repository, commit, and export again.",
+  "release.error": "export-release: {message}",
+  "publish.usage": "Usage: node scripts/publish-release.mjs --into <clone of the public repository> [--ref <tag or commit>] [--deny-file <file>]",
+  "publish.notRepo": "{dir} is not a git repository: clone the public repository first.",
+  "publish.dirty": "{dir} has uncommitted changes: commit, stash or remove them first (the release replaces every file).",
+  "publish.tagExists": "Tag {tag} already exists in {dir}: a version is published once. Raise the version for a new release.",
+  "publish.published": "Published {tag}: commit {commit} on {branch} with {count} files, and the tag, in {dir}. Nothing is pushed yet. Check it, then: git -C \"{dir}\" push origin {branch} {tag}",
+  "publish.error": "Could not publish: {message}"
+}

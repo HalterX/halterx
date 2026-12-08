@@ -1,0 +1,6 @@
+{
+  "lenh": {
+    "test_nhanh": "node -e \"process.exit(4)\"",
+    "test": ""
+  }
+}

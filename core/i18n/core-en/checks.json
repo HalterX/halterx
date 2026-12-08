@@ -1,0 +1,28 @@
+{
+  "k3.brokenMapPathFix": "Fix the path. If it is an illustrative example, write it with a placeholder such as <name> so the check skips it.",
+
+  "k2.deletedFileFix": "Do not delete test files to pass the gate. If a file is truly obsolete, a person deletes it and gives the reason in the commit message.",
+
+  "k5.declareFix": "The Tech Lead fills in commands.test (the whole test suite) in .harness/config.json and, for the tests at every commit, commands.test_files (the start of the command that runs given test files, such as \"node --test\" or \"npx vitest run\": a commit then runs only the tests related to what it changes) or commands.test_fast (a suite that runs in under about 30 seconds). The file changes on a config/<name> branch, through a {changeRequest} (CODEOWNERS requires the SM and the Tech Lead). Agents cannot edit this file.",
+  "k5.tooManyRelated": "{count} test files are related to this change, more than the {max} that commands.test_files runs at a commit.",
+  "k5.unsafeName": "A test file related to this change has a name with characters that cannot be handed to a shell safely (only letters, digits, space and _ . / @ + - can), so commands.test_files was not used.",
+  "k5.fallbackRuns": "commands.test_fast runs instead.",
+  "k5.fallbackNothing": "commands.test_fast is empty, so no test ran at this commit; the full gate (gate --full, which CI runs) still runs the whole suite.",
+  "k5.slowFastTests": "commands.test_fast took {seconds} seconds at this commit (more than {limit}), and every commit pays that. Way out: the Tech Lead declares commands.test_files in .harness/config.json (the start of the command that runs given test files, such as \"node --test\" or \"npx vitest run\"); a commit then runs only the tests related to what it changes, and the full gate still runs the whole suite.",
+  "k5.slowFastTestsFallback": "commands.test_fast took {seconds} seconds at this commit (more than {limit}). Way out: keep in commands.test_fast only tests that finish in a few seconds, or leave it empty; the full gate still runs the whole suite.",
+  "k5.slowRelatedTests": "The tests related to this change took {seconds} seconds at this commit (more than {limit}). Way out: split the slow test file, or move what is slow out of the unit tests into a suite that only commands.test runs.",
+  "k5.testNotDeclared": "The project already has unit tests ({evidence}) but commands.test in .harness/config.json is empty, so the gate has never run the tests.",
+  "k5.commandFailed": "Command \"{cmd}\" {why}.",
+  "k5.envRetry": "A project command failed with what looks like an overloaded machine (\"{match}\"), not a failing test: it runs again in {seconds} seconds (retry {n} of {max}).",
+  "k5.envFix": "This red most likely comes from the machine, not from the code. Do not retry in a loop: wait a few minutes, then commit again; if it happens again, stop and tell the person supervising this session (the machine is overloaded, or commands.test_files is not declared). Do not remove \"{cmd}\" from the config to get green.",
+  "k5.outOfBudgetFix": "This red comes from time, not from a failing test. Do not retry at once: wait a few minutes (a busy machine is the usual cause), then commit again. If it happens again, stop and tell the person supervising this session: the lasting fix is commands.test_files in .harness/config.json (only the tests related to the change run at a commit), which the Tech Lead declares.",
+
+  "k8.missingAgent": "The commit message has no \"Agent: <role>\" line, so it is unknown who is making the change.",
+  "k8.missingAgentFix": "Add an \"Agent: <role>\" line to the last paragraph of the commit message ({example}). Valid names: {names}, or \"human\" when a person commits from their own terminal.",
+  "k8.multipleAgentsFix": "Keep a single \"Agent: <role>\" line with your own role, in the last paragraph ({example}).",
+  "k8.unknownAgentFix": "Use one of these names: {names}. Agents run through \"/harness:run <role>\", which writes this line; a new agent role needs its zone in edit_permissions of .harness/config.json first, through a {changeRequest} approved by the SM and the Tech Lead.",
+  "k8.outsideZoneFix": "Take the change to this file out of the commit. If it really needs changing, write a proposal in your work item (.harness/work-items/<item>/proposals/) for the role that owns the file to apply.",
+
+  "k14.machinePath": "This added line holds the path to the harness core on this machine ({path}). A product repo holds no path of one machine: on a teammate's machine, in CI, or once HalterX moves, it breaks.",
+  "k14.fix": "Call the harness through the project's launcher instead: node .harness/run.mjs <command> (it finds HalterX through HALTERX_HOME, .harness/halterx.local or ~/.halterx/home, none of them committed). In documents write <HalterX>. If the line really must stay, the Tech Lead adds the file to ignore_by_check.K14 in .harness/config.json."
+}

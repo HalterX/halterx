@@ -1,0 +1,10 @@
+# API keys (EverAI…) are never committed
+.secrets.env
+**/.secrets.env
+
+# The pinned Halter core must keep every file (T7), even break-test fixtures that look like keys or machine settings
+# (which this file or the machine's global ignore file would otherwise hide)
+!vendor/halter/**
+
+# HalterX's break-test cases for the core checks must keep every file too, machine config samples included
+!core/checks/core-break-tests/**

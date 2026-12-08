@@ -1,0 +1,1 @@
+Break test for K5 (seen for real in ghi-chu VIEC-001, debt 4): the project already has unit tests in tests/don-vi/ but lenh.test is left empty as in the template, so the gate has never run a test. In full mode the check must report red.
