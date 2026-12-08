@@ -4,11 +4,27 @@
 // <state> is ~/.halterx (the folder of ~/.halterx/home), or HALTERX_STATE_DIR. Nothing here is committed. Also here: the
 // Claude profile file of each project folder (profileFile).
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 export const stateDir = (env = process.env) => env.HALTERX_STATE_DIR || join(homedir(), '.halterx');
+
+/**
+ * One string per folder, whatever path reaches it: the real path when the folder exists (links resolved: on macOS the
+ * temporary folders under /var are a link to /private/var, and process.cwd() gives the real path), without a final slash.
+ * A folder that does not exist stays as given, made absolute.
+ */
+export function canonicalFolder(path) {
+  const abs = resolve(path);
+  let real = abs;
+  try {
+    real = realpathSync.native(abs);
+  } catch {
+    /* not there: as given */
+  }
+  return real.replace(/[\\/]+$/, '');
+}
 
 /**
  * The file holding the Claude profile of the person's last session in a project folder: <state>/profiles/<hash>.json.
@@ -16,7 +32,7 @@ export const stateDir = (env = process.env) => env.HALTERX_STATE_DIR || join(hom
  * core would use one file inside the HalterX clone (vendor/halter/.harness/), shared by every project on the machine.
  */
 export function profileFile(state, root, { win = process.platform === 'win32' } = {}) {
-  const folder = resolve(root).replace(/[\\/]+$/, '');
+  const folder = canonicalFolder(root);
   const hash = createHash('sha256').update(win ? folder.toLowerCase() : folder).digest('hex').slice(0, 16);
   return join(state, 'profiles', `${hash}.json`);
 }

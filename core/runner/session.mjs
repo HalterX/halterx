@@ -2,8 +2,9 @@
 // the closing mark of a report, the notice appended to the agent's prompt, the arguments of claude, the agent's environment
 // and the parallel-run rule. core/runner/run.mjs does the rest (checks before a run, the tab, the session, events).
 import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { parseItem } from '../claims/ledger.mjs';
+import { canonicalFolder } from './runs.mjs';
 import { t } from '../lib/i18n.mjs';
 
 const RE_STORY = /^[A-Za-z][A-Za-z0-9_]*-\d+$/;
@@ -119,8 +120,8 @@ export function agentEnv(base, { member, signingKey = null, role, item, session,
 }
 
 const sameFolder = (a, b) => {
-  const norm = (p) => resolve(p).replace(/[\\/]+$/, '');
-  return process.platform === 'win32' ? norm(a).toLowerCase() === norm(b).toLowerCase() : norm(a) === norm(b);
+  const [x, y] = [canonicalFolder(a), canonicalFolder(b)];
+  return process.platform === 'win32' ? x.toLowerCase() === y.toLowerCase() : x === y;
 };
 
 /**

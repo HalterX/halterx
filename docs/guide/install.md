@@ -17,7 +17,7 @@ For the SM, who installs HalterX into a product repository once, and for everyon
 
 ## Versions
 
-HalterX is released with tags (`v0.5.1`). A product repository **pins** one version in `.harness/config.json` (`harness.version`), and everything must match it: the HalterX clone on each machine, the plugin, the CI file and the CI image. `/harness:setup` reports a clone on another version.
+HalterX is released with tags (`v0.5.2`). A product repository **pins** one version in `.harness/config.json` (`harness.version`), and everything must match it: the HalterX clone on each machine, the plugin, the CI file and the CI image. `/harness:setup` reports a clone on another version.
 
 Until 1.0.0, versions are previews: a minor version (0.5 → 0.6) may change how projects are set up; the [changelog](../../CHANGELOG.md) says what to do. GitHub support and `/harness:platform-check` need 0.5.0 or later: versions 0.4.x work on GitLab only.
 

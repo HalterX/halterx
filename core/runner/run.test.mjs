@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import { newEntry } from '../claims/ledger.mjs';
 import { makeLedgerCommit } from '../claims/store.mjs';
 import { parseEvents } from '../lib/events.mjs';
 import { cleanTemp } from '../lib/test-helpers.mjs';
-import { listRuns, profileFile, registerRun, withProfileFile } from './runs.mjs';
+import { canonicalFolder, listRuns, profileFile, registerRun, withProfileFile } from './runs.mjs';
 import { agentEnv, agentNotice, closingMark, itemFor, parallelProblem, RULES_MAX_CHARS } from './session.mjs';
 
 const RUN = join(dirname(fileURLToPath(import.meta.url)), 'run.mjs');
@@ -268,7 +268,7 @@ test('without --here the run opens a Windows Terminal tab with --here, the sessi
   assert.ok(!existsSync(p.log), 'claude runs in the tab, not here');
   const wt = JSON.parse(readFileSync(p.wtLog, 'utf8'));
   assert.deepEqual(wt.slice(0, 3), ['-w', '0', 'new-tab']);
-  assert.equal(wt[wt.indexOf('-d') + 1], p.work);
+  assert.equal(canonicalFolder(wt[wt.indexOf('-d') + 1]), canonicalFolder(p.work), 'the project folder (macOS: /var is a link to /private/var)');
   assert.ok(wt.includes('--here'));
   assert.ok(wt[wt.indexOf('--session') + 1]);
   assert.ok(!wt.some((a) => a.includes(';')), 'wt reads ";" as a command separator');
@@ -282,6 +282,20 @@ test('profile file: one per project folder under the state folder, never inside 
   assert.equal(profileFile('/st', 'C:\\Work\\Calc\\', { win: true }), profileFile('/st', 'c:\\work\\calc', { win: true }), 'Windows: case and a final slash do not matter');
   assert.equal(withProfileFile({ HALTERX_STATE_DIR: '/st' }, '/work/calc').HARNESS_TEP_HO_SO, profileFile('/st', '/work/calc'));
   assert.equal(withProfileFile({ HARNESS_TEP_HO_SO: '/x.json' }, '/work/calc').HARNESS_TEP_HO_SO, '/x.json');
+});
+
+test('a project folder reached through a link is the same folder: one profile file, one writing agent (macOS: /var is a link to /private/var)', (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'halterx-link-'));
+  t.after(() => cleanTemp(base));
+  const real = join(base, 'calc');
+  const link = join(base, 'calc-link');
+  mkdirSync(real);
+  symlinkSync(real, link, process.platform === 'win32' ? 'junction' : 'dir');
+  assert.equal(canonicalFolder(link), canonicalFolder(real));
+  assert.equal(canonicalFolder(`${real}/`), canonicalFolder(real), 'a final slash does not matter');
+  assert.equal(profileFile('/st', link), profileFile('/st', real));
+  const runs = [{ role: 'dev', item: 'ABC-101/s1', root: real, started: 'x' }];
+  assert.equal(parallelProblem({ runs, root: link, role: 'dev', item: 'ABC-101/s2' })?.key, 'writerHere');
 });
 
 test('the Claude profile is the one recorded for this project folder, not another project\'s; an untrusted folder is warned about', (t) => {

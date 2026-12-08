@@ -4,9 +4,9 @@
 #
 #   jobs:
 #     halterx:
-#       uses: <owner>/halterx/.github/workflows/halterx.yml@v0.5.1
+#       uses: <owner>/halterx/.github/workflows/halterx.yml@v0.5.2
 #       with:
-#         image: ghcr.io/<owner>/halterx:v0.5.1
+#         image: ghcr.io/<owner>/halterx:v0.5.2
 #
 # Each job is one line: the logic is in ci/jobs.mjs, the same jobs as on GitLab (ci/project.gitlab-ci.yml), tested in
 # HalterX and run the same way on a machine by scripts/ci-local.mjs --platform github. The job stops when the image's
@@ -20,7 +20,7 @@ on:
   workflow_call:
     inputs:
       image:
-        description: The HalterX image of the pinned version, e.g. ghcr.io/<owner>/halterx:v0.5.1
+        description: The HalterX image of the pinned version, e.g. ghcr.io/<owner>/halterx:v0.5.2
         required: true
         type: string
 

@@ -1,5 +1,5 @@
 {
   "name": "harness",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "HalterX: harness for agile teams. 7 agents (harness:pm, ba, architect, dev, qa, reviewer, retro) and the /harness:* commands. Install once: node <HalterX>/scripts/install-plugin.mjs"
 }
