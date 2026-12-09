@@ -4,6 +4,11 @@ What changes in each HalterX version, and what a project must do to upgrade ([ho
 
 Versions follow `MAJOR.MINOR.PATCH`. Until 1.0.0 every version is a preview: a minor version (0.5 → 0.6) may change how projects are set up, and this file says what to do; a patch version (0.5.0 → 0.5.1) only fixes. 1.0.0 will be the first version meant for teams' daily work.
 
+## 0.5.4
+
+- HalterX's own CI runs the tests of the pinned Halter core with the temporary folder at its real path, so the macOS run no longer fails on paths under `/var` (a link to `/private/var`). Nothing changes in how HalterX works in a project.
+- **Upgrading from 0.5.3:** optional; to upgrade, update the version in `.harness/config.json` and in the CI file.
+
 ## 0.5.3
 
 - A folder that Claude Code trusts through a link (or by its real path) now counts as trusted whichever path the runner and `/harness:setup` use, so they no longer warn that the agent's session will ask "Do you trust the files in this folder?" when it will not (macOS).

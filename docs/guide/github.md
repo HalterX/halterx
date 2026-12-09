@@ -10,7 +10,7 @@ The GitLab version of this guide is [gitlab.md](gitlab.md).
 
 | What | Who | Notes |
 |---|---|---|
-| The HalterX repository on GitHub, with the tag of the version the project pins (for example `v0.5.3`) | HalterX maintainer | Projects call its reusable workflow `.github/workflows/halterx.yml` at that tag. A project can call it if the HalterX repository is public, or private in the same organization with **Settings > Actions > General > Access** allowing it |
+| The HalterX repository on GitHub, with the tag of the version the project pins (for example `v0.5.4`) | HalterX maintainer | Projects call its reusable workflow `.github/workflows/halterx.yml` at that tag. A project can call it if the HalterX repository is public, or private in the same organization with **Settings > Actions > General > Access** allowing it |
 | The HalterX image on `ghcr.io`, public | HalterX maintainer | The workflow pulls `ghcr.io/<owner>/halterx:v<version>` without credentials (section 2) |
 | An organization, if roles are teams | SM | CODEOWNERS names teams (`@org/team`); a personal repository can only name people |
 | GitHub Actions enabled on the repository | SM | **Settings > Actions > General** |
@@ -23,9 +23,9 @@ In the HalterX repository, the `Release image` workflow (`.github/workflows/rele
 To build it by hand instead, on a machine with Docker, in a clean clone of the HalterX repository (`git status` empty), logged in to `ghcr.io` with a token that has the `write:packages` scope:
 
 ```
-git checkout v0.5.3
-docker build --target release -f ci/Dockerfile -t ghcr.io/<owner>/halterx:v0.5.3 .
-docker push ghcr.io/<owner>/halterx:v0.5.3
+git checkout v0.5.4
+docker build --target release -f ci/Dockerfile -t ghcr.io/<owner>/halterx:v0.5.4 .
+docker push ghcr.io/<owner>/halterx:v0.5.4
 ```
 
 - Write `<owner>` in lower case: image names are lower case.
@@ -54,9 +54,9 @@ permissions:
   contents: read
 jobs:
   halterx:
-    uses: <owner>/halterx/.github/workflows/halterx.yml@v0.5.3
+    uses: <owner>/halterx/.github/workflows/halterx.yml@v0.5.4
     with:
-      image: ghcr.io/<owner>/halterx:v0.5.3
+      image: ghcr.io/<owner>/halterx:v0.5.4
 ```
 
 - The branch under `push` is the remote's default branch when `init` runs (else `main`): change it if yours is another.

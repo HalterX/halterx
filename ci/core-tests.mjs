@@ -4,10 +4,15 @@
 // fails on. Green when the failures on this platform are exactly the known ones: a new failure is red, and so is a known one
 // that now passes (remove it from the list, with the pin update), unless the entry is marked flaky (it depends on timing).
 // Called by ci/self-check.mjs; runs on Linux, macOS and Windows.
+// The core tests run with a temporary folder that is its own real path (coreTestEnv): on macOS os.tmpdir() is under /var,
+// a link to /private/var, and the core compares some paths as text (a project folder under /var, the same folder seen by
+// a child process under /private/var). People's project folders are not reached through such a link; HalterX's own
+// tests cover folders reached through a link for the parts HalterX uses (core/lib/folder.mjs).
 //
 // Usage: node ci/core-tests.mjs [--root <HalterX repo>]
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -40,12 +45,21 @@ export function compareFailures(failed, known) {
   };
 }
 
+/**
+ * Environment of the core tests: TMPDIR set to the real path of the temporary folder, outside Windows (where os.tmpdir()
+ * reads TEMP and TMP instead). realTemp is the real path of tmpdir(), given by the caller.
+ */
+export function coreTestEnv(env, platform, realTemp) {
+  return platform === 'win32' ? { ...env } : { ...env, TMPDIR: realTemp };
+}
+
 function main() {
   const i = process.argv.indexOf('--root');
   const root = i > 0 ? resolve(process.argv[i + 1]) : resolve(HERE, '..');
   const known = knownOn(JSON.parse(readFileSync(join(HERE, 'known-core-failures.json'), 'utf8')).failures, process.platform);
   const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'vendor/halter/core/**/*.test.mjs'], {
     cwd: root,
+    env: coreTestEnv(process.env, process.platform, realpathSync.native(tmpdir())),
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });

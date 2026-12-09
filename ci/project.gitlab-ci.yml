@@ -2,10 +2,10 @@
 # pins, and sets HALTERX_IMAGE to the HalterX image of the same tag (its .gitlab-ci.yml, written by /harness:init):
 #
 #   variables:
-#     HALTERX_IMAGE: "$CI_REGISTRY/<group>/halterx:v0.5.3"
+#     HALTERX_IMAGE: "$CI_REGISTRY/<group>/halterx:v0.5.4"
 #   include:
 #     - project: "<group>/halterx"
-#       ref: "v0.5.3"
+#       ref: "v0.5.4"
 #       file: "/ci/project.gitlab-ci.yml"
 #
 # Each job is one line: the logic is in ci/jobs.mjs, tested in HalterX and run the same way on a machine by

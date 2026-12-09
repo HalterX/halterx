@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { compareFailures, failedTests, knownOn } from '../ci/core-tests.mjs';
+import { compareFailures, coreTestEnv, failedTests, knownOn } from '../ci/core-tests.mjs';
 import { HALTERX_ROOT } from '../core/lib/halter.mjs';
 
 const TAP = [
@@ -61,4 +61,12 @@ test('ci/self-check.mjs: the steps run without the variables of a CI run, so Hal
 test('every known core failure names macOS too when it names Linux: the reasons hold on every non-Windows OS', () => {
   const { failures } = JSON.parse(readFileSync(join(HALTERX_ROOT, 'ci', 'known-core-failures.json'), 'utf8'));
   for (const f of failures) if (f.platforms?.includes('linux')) assert.ok(f.platforms.includes('darwin'), f.test);
+});
+
+test('coreTestEnv: outside Windows the core tests get TMPDIR as a real path (macOS: /var is a link to /private/var); on Windows the environment is unchanged', () => {
+  const env = { PATH: '/bin', TMPDIR: '/var/folders/x/T' };
+  assert.deepEqual(coreTestEnv(env, 'darwin', '/private/var/folders/x/T'), { PATH: '/bin', TMPDIR: '/private/var/folders/x/T' });
+  assert.deepEqual(coreTestEnv({ PATH: '/bin' }, 'linux', '/tmp'), { PATH: '/bin', TMPDIR: '/tmp' });
+  assert.deepEqual(coreTestEnv({ TEMP: 'C:/t' }, 'win32', 'C:/t'), { TEMP: 'C:/t' });
+  assert.equal(env.TMPDIR, '/var/folders/x/T', 'the given environment is not changed');
 });

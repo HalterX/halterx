@@ -8,7 +8,7 @@ Works on gitlab.com and on self-managed GitLab. The GitHub version of this guide
 
 | What | Who | Notes |
 |---|---|---|
-| The HalterX repository on your GitLab, with the tag of the version the project pins (for example `v0.5.3`) | HalterX maintainer | Projects `include` the CI template from it |
+| The HalterX repository on your GitLab, with the tag of the version the project pins (for example `v0.5.4`) | HalterX maintainer | Projects `include` the CI template from it |
 | Container Registry enabled on the HalterX repository | HalterX maintainer | The HalterX image lives there |
 | A Linux runner with the Docker executor | Infrastructure | HalterX jobs only need Node and git, both in the image. On gitlab.com, shared runners need a verified account; a group runner does not |
 | Read access to the HalterX repository for whoever runs pipelines | SM | GitLab reads the `include` file with the rights of the person running the pipeline (checked with Owner rights; Developer rights not yet checked) |
@@ -19,10 +19,10 @@ Works on gitlab.com and on self-managed GitLab. The GitHub version of this guide
 The HalterX maintainer does this on a machine with Docker, in a clean clone of the HalterX repository (`git status` empty):
 
 ```
-git checkout v0.5.3
+git checkout v0.5.4
 docker login <registry>
-docker build --target release -f ci/Dockerfile -t <registry>/<group>/halterx:v0.5.3 .
-docker push <registry>/<group>/halterx:v0.5.3
+docker build --target release -f ci/Dockerfile -t <registry>/<group>/halterx:v0.5.4 .
+docker push <registry>/<group>/halterx:v0.5.4
 ```
 
 - `<registry>` is shown on **Deploy > Container Registry** of the HalterX repository. Write the path in lower case.
@@ -45,11 +45,11 @@ docker push <registry>/<group>/halterx:v0.5.3
 ```yaml
 # halterx:begin (HalterX block: /harness:upgrade rewrites the version here)
 variables:
-  HALTERX_IMAGE: "$CI_REGISTRY/<group>/halterx:v0.5.3"
+  HALTERX_IMAGE: "$CI_REGISTRY/<group>/halterx:v0.5.4"
 
 include:
   - project: "<group>/halterx"
-    ref: "v0.5.3"
+    ref: "v0.5.4"
     file: "/ci/project.gitlab-ci.yml"
 # halterx:end
 ```
