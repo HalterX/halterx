@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseItem } from '../claims/ledger.mjs';
-import { canonicalFolder } from './runs.mjs';
+import { canonicalFolder } from '../lib/folder.mjs';
 import { t } from '../lib/i18n.mjs';
 
 const RE_STORY = /^[A-Za-z][A-Za-z0-9_]*-\d+$/;

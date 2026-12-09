@@ -4,16 +4,18 @@
 //
 // Claude Code keeps trust in its global config file: <CLAUDE_CONFIG_DIR>/.claude.json, or ~/.claude.json for the default
 // profile, under projects["<folder, forward slashes>"].hasTrustDialogAccepted. A trusted parent folder counts for the
-// folders below it.
+// folders below it. Folders are compared by their real path (canonicalFolder): Claude Code may have recorded a folder
+// through a link (macOS: /var is a link to /private/var) and the runner asks with the other path.
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
+import { canonicalFolder } from './folder.mjs';
 
 /** Claude Code's global config file of a profile (configDir null: the default profile). */
 export const claudeGlobalConfig = (configDir, home = homedir()) => (configDir ? join(configDir, '.claude.json') : join(home, '.claude.json'));
 
 const key = (p, win) => {
-  const k = resolve(p).replace(/\\/g, '/').replace(/\/+$/, '');
+  const k = canonicalFolder(p).replace(/\\/g, '/');
   return win ? k.toLowerCase() : k;
 };
 
@@ -32,7 +34,7 @@ export function folderTrust(root, configDir, { home = homedir(), win = process.p
   }
   if (!projects || typeof projects !== 'object') return 'unknown';
   const trusted = new Set(Object.entries(projects).filter(([, v]) => v?.hasTrustDialogAccepted === true).map(([k]) => key(k, win)));
-  for (let dir = resolve(root); ; dir = dirname(dir)) {
+  for (let dir = canonicalFolder(root); ; dir = dirname(dir)) {
     if (trusted.has(key(dir, win))) return 'trusted';
     if (dirname(dir) === dir) return 'untrusted';
   }

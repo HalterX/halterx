@@ -6,7 +6,7 @@ import { agentOf, firstValue, readTrailers } from './trailers.mjs';
 import { memberById, membersWithRole, parseTeam, whoIs } from './team.mjs';
 import { claudeGlobalConfig, folderTrust } from './claude-trust.mjs';
 import { cleanTemp } from './test-helpers.mjs';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -99,4 +99,27 @@ test('folderTrust: the folder or a parent trusted in the profile; no config file
   assert.equal(folderTrust(project, profile, { home }), 'unknown');
   writeFileSync(join(home, '.claude.json'), JSON.stringify({ projects: { [slash(project)]: { hasTrustDialogAccepted: true } } }));
   assert.equal(folderTrust(project, null, { home }), 'trusted');
+});
+
+test('folderTrust: a folder trusted through a link is trusted by its real path, and the other way round (macOS: /var is a link to /private/var)', (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'halterx-trust-link-'));
+  t.after(() => cleanTemp(base));
+  const profile = join(base, 'profile');
+  const real = join(base, 'real', 'calc');
+  const link = join(base, 'link');
+  mkdirSync(profile);
+  mkdirSync(real, { recursive: true });
+  // a junction on Windows needs no rights; elsewhere a directory link
+  symlinkSync(join(base, 'real'), link, process.platform === 'win32' ? 'junction' : 'dir');
+  const viaLink = join(link, 'calc');
+  const trust = (folder) => writeFileSync(join(profile, '.claude.json'), JSON.stringify({ projects: { [folder.replace(/\\/g, '/')]: { hasTrustDialogAccepted: true } } }));
+
+  trust(viaLink);
+  assert.equal(folderTrust(real, profile), 'trusted', 'recorded through the link, asked by the real path');
+  trust(real);
+  assert.equal(folderTrust(viaLink, profile), 'trusted', 'recorded by the real path, asked through the link');
+  trust(link);
+  assert.equal(folderTrust(real, profile), 'trusted', 'a parent recorded through the link counts');
+  trust(join(base, 'other'));
+  assert.equal(folderTrust(viaLink, profile), 'untrusted');
 });
